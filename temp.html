@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vashi Grampanchayat - Official Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-brown: #6B4423;
+            --secondary-brown: #8B6F47;
+            --light-beige: #F5E6D3;
+            --cream: #FFF8E7;
+            --gold: #D4AF37;
+            --dark-text: #3E2723;
+            --light-text: #5D4037;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--cream);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .top-bar {
+            background: linear-gradient(135deg, var(--primary-brown), var(--secondary-brown));
+            color: white;
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .language-selector select {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .language-selector select option {
+            background: var(--primary-brown);
+            color: white;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .site-title h1 {
+            color: var(--primary-brown);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .site-title p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        nav {
+            background: var(--light-beige);
+            border-top: 3px solid var(--gold);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--primary-brown);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background: var(--primary-brown);
+            color: white;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary-brown);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1.2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(107, 68, 35, 0.7), rgba(139, 111, 71, 0.7)),
+                        url('https://images.unsplash.com/photo-1548013146-72479768bada?w=1200') center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            padding: 12px 30px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #c5a028;
+        }
+
+        /* Section Styles */
+        section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+        }
+
+        /* About Section */
+        .about-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--gold);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: var(--light-beige);
+            border-radius: 10px;
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        /* Schemes Section */
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .scheme-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .scheme-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .scheme-content {
+            padding: 25px;
+        }
+
+        .scheme-content h3 {
+            color: var(--primary-brown);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .scheme-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .status-completed {
+            background: #2196F3;
+            color: white;
+        }
+
+        /* News Section */
+        .news-ticker {
+            background: var(--primary-brown);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .ticker-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ticker-label {
+            background: var(--gold);
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .ticker-text {
+            animation: scroll 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--gold);
+        }
+
+        .news-date {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-brown), var(--secondary-brown));
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                display: none;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .schemes-grid,
+            .news-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script>
+        const translations = {
+            en: {
+                selectLang: "Select Language:",
+                lastUpdated: "Last Updated: 07 Nov 2025",
+                siteName: "Vashi Grampanchayat",
+                siteTagline: "Serving Our Village Community",
+                navHome: "Home",
+                navAbout: "About Us",
+                navSchemes: "Schemes",
+                navNews: "News & Updates",
+                navGallery: "Gallery",
+                navContact: "Contact Us",
+                heroTitle: "Welcome to Vashi Grampanchayat",
+                heroSubtitle: "Building a Better Tomorrow for Our Village",
+                searchPlaceholder: "Search for schemes, information...",
+                searchButton: "Search",
+                aboutTitle: "About Vashi Grampanchayat",
+                aboutText: "Vashi Grampanchayat is committed to the development and welfare of our village community. We work tirelessly to implement government schemes, improve infrastructure, and enhance the quality of life for all residents. Our mission is to create a model village through sustainable development, transparency, and community participation.",
+                statPopulation: "Population",
+                statSchemes: "Active Schemes",
+                statElectrification: "Electrification",
+                statHouseholds: "Households",
+                schemesTitle: "Government Schemes",
+                scheme1Title: "Swachh Bharat Mission",
+                scheme1Desc: "Construction of individual household toilets and maintenance of cleanliness in the village. 100% Open Defecation Free status achieved.",
+                scheme2Title: "PM Awas Yojana",
+                scheme2Desc: "Providing affordable housing to economically weaker sections. Currently 45 houses under construction with modern amenities.",
+                scheme3Title: "MGNREGA",
+                scheme3Desc: "Rural employment guarantee scheme providing 100 days of wage employment. Creating durable assets and improving rural infrastructure.",
+                scheme4Title: "Solar Street Lights",
+                scheme4Desc: "Installation of solar-powered LED street lights across the village. Eco-friendly initiative for better night-time safety and visibility.",
+                scheme5Title: "Jal Jeevan Mission",
+                scheme5Desc: "Providing tap water connection to every household. Safe and adequate drinking water through household tap connections by 2024.",
+                scheme6Title: "Digital Literacy Program",
+                scheme6Desc: "Training villagers in basic computer skills and digital services. Empowering community with digital knowledge and online government services.",
+                statusActive: "Active",
+                statusCompleted: "Completed",
+                newsTitle: "News & Announcements",
+                tickerLabel: "LATEST",
+                tickerText: "Vaccination Drive on 10th Nov at Grampanchayat Office • Public Meeting on 15th Nov for Village Development Plan • New Bus Service Starting from 20th Nov",
+                news1Title: "Water Supply Project Inauguration",
+                news1Desc: "The Honorable District Collector inaugurated the new water supply project that will provide 24x7 clean drinking water to all households in the village.",
+                news2Title: "Road Construction Completed",
+                news2Desc: "The 5 km concrete road connecting our village to the main highway has been successfully completed, improving transportation and connectivity.",
+                news3Title: "Free Health Check-up Camp",
+                news3Desc: "A medical team conducted free health check-ups for over 500 villagers, providing medicines and health awareness guidance to the community.",
+                galleryTitle: "Photo Gallery",
+                contactTitle: "Contact Information",
+                addressTitle: "Address",
+                addressText: "Vashi Grampanchayat Office<br>Village: Vashi, Taluka: Pimpri<br>District: Pune, Maharashtra - 411057",
+                phoneTitle: "Phone",
+                emailTitle: "Email",
+                footerQuickLinks: "Quick Links",
+                footerImportantLinks: "Important Links",
+                footerIndiaGov: "Government of India",
+                footerStateGov: "Maharashtra Government",
+                footerRTI: "RTI Information",
+                footerCitizen: "Citizen Charter",
+                footerContact: "Contact Us",
+                footerOfficeHours: "Office Hours: 9 AM - 5 PM",
+                footerCopyright: "© 2025 Vashi Grampanchayat. All Rights Reserved. | Designed for the People",
+                footerDisclaimer: "This is an official website of Vashi Grampanchayat, maintained by the Panchayat Office"
+            },
+            mr: {
+                selectLang: "भाषा निवडा:",
+                lastUpdated: "शेवटचे अपडेट: ०७ नोव्हेंबर २०२५",
+                siteName: "वशी ग्रामपंचायत",
+                siteTagline: "आमच्या गावाच्या समुदायाची सेवा",
+                navHome: "मुख्यपृष्ठ",
+                navAbout: "आमच्याबद्दल",
+                navSchemes: "योजना",
+                navNews: "बातम्या आणि अपडेट",
+                navGallery: "गॅलरी",
+                navContact: "संपर्क",
+                heroTitle: "वशी ग्रामपंचायत मध्ये आपले स्वागत",
+                heroSubtitle: "आमच्या गावासाठी एक चांगला उद्या तयार करत आहोत",
+                searchPlaceholder: "योजना, माहिती शोधा...",
+                searchButton: "शोधा",
+                aboutTitle: "वशी ग्रामपंचायत बद्दल",
+                aboutText: "वशी ग्रामपंचायत आमच्या गावातील समुदायाच्या विकासासाठी आणि कल्याणासाठी वचनबद्ध आहे. आम्ही सरकारी योजना राबविण्यासाठी, पायाभूत सुविधांमध्ये सुधारणा करण्यासाठी आणि सर्व रहिवाशांच्या जीवनाच्या गुणवत्तेत वाढ करण्यासाठी अथक प्रयत्न करतो. शाश्वत विकास, पारदर्शकता आणि सामुदायिक सहभागाद्वारे एक आदर्श गाव तयार करणे हे आमचे ध्येय आहे.",
+                statPopulation: "लोकसंख्या",
+                statSchemes: "सक्रिय योजना",
+                statElectrification: "विद्युतीकरण",
+                statHouseholds: "घरे",
+                schemesTitle: "सरकारी योजना",
+                scheme1Title: "स्वच्छ भारत मिशन",
+                scheme1Desc: "वैयक्तिक घरगुती शौचालये बांधणे आणि गावात स्वच्छता राखणे. १००% मुक्त शौच स्थिती प्राप्त झाली.",
+                scheme2Title: "पीएम आवास योजना",
+                scheme2Desc: "आर्थिकदृष्ट्या कमकुवत घटकांना परवडणारे घरकुल प्रदान करणे. सध्या आधुनिक सुविधांसह ४५ घरे बांधकामाधीन आहेत.",
+                scheme3Title: "मनरेगा",
+                scheme3Desc: "ग्रामीण रोजगार हमी योजना १०० दिवसांचा वेतन रोजगार प्रदान करते. टिकाऊ मालमत्ता तयार करणे आणि ग्रामीण पायाभूत सुविधा सुधारणे.",
+                scheme4Title: "सौर रस्ता दिवे",
+                scheme4Desc: "गावभर सौर ऊर्जेवर चालणारे एलईडी रस्ता दिवे बसवणे. रात्रीच्या वेळी सुरक्षितता आणि दृश्यमानतेसाठी पर्यावरणपूरक उपक्रम.",
+                scheme5Title: "जल जीवन मिशन",
+                scheme5Desc: "प्रत्येक घराला नळ पाणी कनेक्शन प्रदान करणे. २०२४ पर्यंत घरगुती नळ कनेक्शनद्वारे सुरक्षित आणि पुरेसे पिण्याचे पाणी.",
+                scheme6Title: "डिजिटल साक्षरता कार्यक्रम",
+                scheme6Desc: "ग्रामस्थांना मूलभूत संगणक कौशल्ये आणि डिजिटल सेवांचे प्रशिक्षण देणे. डिजिटल ज्ञान आणि ऑनलाइन सरकारी सेवांसह समुदायाला सक्षम करणे.",
+                statusActive: "सक्रिय",
+                statusCompleted: "पूर्ण झाले",
+                newsTitle: "बातम्या आणि घोषणा",
+                tickerLabel: "ताजे",
+                tickerText: "१० नोव्हेंबर रोजी ग्रामपंचायत कार्यालयात लसीकरण मोहीम • गाव विकास योजनेसाठी १५ नोव्हेंबर रोजी सार्वजनिक सभा • २० नोव्हेंबर पासून नवीन बस सेवा सुरू",
+                news1Title: "पाणीपुरवठा प्रकल्प उद्घाटन",
+                news1Desc: "माननीय जिल्हाधिकारी यांनी नवीन पाणीपुरवठा प्रकल्पाचे उद्घाटन केले जे गावातील सर्व घरांना २४x७ स्वच्छ पिण्याचे पाणी पुरवेल.",
+                news2Title: "रस्ता बांधकाम पूर्ण",
+                news2Desc: "आमच्या गावाला मुख्य महामार्गाशी जोडणारा ५ किमी काँक्रीट रस्ता यशस्वीरित्या पूर्ण झाला आहे, ज्यामुळे वाहतूक आणि जोडणी सुधारली आहे.",
+                news3Title: "मोफत आरोग्य तपासणी शिबीर",
+                news3Desc: "एका वैद्यकीय पथकाने ५०० पेक्षा जास्त ग्रामस्थांसाठी मोफत आरोग्य तपासणी केली, औषधे आणि आरोग्य जागरूकता मार्गदर्शन प्रदान केले.",
+                galleryTitle: "फोटो गॅलरी",
+                contactTitle: "संपर्क माहिती",
+                addressTitle: "पत्ता",
+                addressText: "वशी ग्रामपंचायत कार्यालय<br>गाव: वशी, तालुका: पिंपरी<br>जिल्हा: पुणे, महाराष्ट्र - ४११०५७",
+                phoneTitle: "फोन",
+                emailTitle: "ईमेल",
+                footerQuickLinks: "द्रुत दुवे",
+                footerImportantLinks: "महत्त्वाचे दुवे",
+                footerIndiaGov: "भारत सरकार",
+                footerStateGov: "महाराष्ट्र सरकार",
+                footerRTI: "आरटीआय माहिती",
+                footerCitizen: "नागरिक सनद",
+                footerContact: "आमच्याशी संपर्क साधा",
+                footerOfficeHours: "कार्यालय वेळ: सकाळी ९ ते संध्याकाळी ५",
+                footerCopyright: "© २०२५ वशी ग्रामपंचायत. सर्व हक्क राखीव. | लोकांसाठी डिझाइन केलेले",
+                footerDisclaimer: "ही वशी ग्रामपंचायतची अधिकृत वेबसाइट आहे, पंचायत कार्यालयाद्वारे सांभाळली जाते"
+            },
+            hi: {
+                selectLang: "भाषा चुनें:",
+                lastUpdated: "अंतिम अपडेट: ०७ नवंबर २०२५",
+                siteName: "वशी ग्राम पंचायत",
+                siteTagline: "हमारे गाँव समुदाय की सेवा",
+                navHome: "मुख्य पृष्ठ",
+                navAbout: "हमारे बारे में",
+                navSchemes: "योजनाएं",
+                navNews: "समाचार और अपडेट",
+                navGallery: "गैलरी",
+                navContact: "संपर्क करें",
+                heroTitle: "वशी ग्राम पंचायत में आपका स्वागत है",
+                heroSubtitle: "हमारे गाँव के लिए एक बेहतर कल का निर्माण",
+                searchPlaceholder: "योजनाएं, जानकारी खोजें...",
+                searchButton: "खोजें",
+                aboutTitle: "वशी ग्राम पंचायत के बारे में",
+                aboutText: "वशी ग्राम पंचायत हमारे गाँव समुदाय के विकास और कल्याण के लिए प्रतिबद्ध है। हम सरकारी योजनाओं को लागू करने, बुनियादी ढांचे में सुधार करने और सभी निवासियों के जीवन की गुणवत्ता बढ़ाने के लिए अथक प्रयास करते हैं। हमारा मिशन सतत विकास, पारदर्शिता और सामुदायिक भागीदारी के माध्यम से एक आदर्श गाँव बनाना है।",
+                statPopulation: "जनसंख्या",
+                statSchemes: "सक्रिय योजनाएं",
+                statElectrification: "विद्युतीकरण",
+                statHouseholds: "घर",
+                schemesTitle: "सरकारी योजनाएं",
+                scheme1Title: "स्वच्छ भारत मिशन",
+                scheme1Desc: "व्यक्तिगत घरेलू शौचालयों का निर्माण और गाँव में स्वच्छता का रखरखाव। १००% खुले में शौच मुक्त स्थिति प्राप्त की गई।",
+                scheme2Title: "पीएम आवास योजना",
+                scheme2Desc: "आर्थिक रूप से कमजोर वर्गों को किफायती आवास प्रदान करना। वर्तमान में आधुनिक सुविधाओं के साथ ४५ घर निर्माणाधीन हैं।",
+                scheme3Title: "मनरेगा",
+                scheme3Desc: "ग्रामीण रोजगार गारंटी योजना १०० दिनों का वेतन रोजगार प्रदान करती है। टिकाऊ संपत्ति बनाना और ग्रामीण बुनियादी ढांचे में सुधार करना।",
+                scheme4Title: "सौर स्ट्रीट लाइट",
+                scheme4Desc: "पूरे गाँव में सौर ऊर्जा संचालित एलईडी स्ट्रीट लाइट की स्थापना। रात के समय बेहतर सुरक्षा और दृश्यता के लिए पर्यावरण के अनुकूल पहल।",
+                scheme5Title: "जल जीवन मिशन",
+                scheme5Desc: "हर घर को नल का पानी कनेक्शन प्रदान करना। २०२४ तक घरेलू नल कनेक्शन के माध्यम से सुरक्षित और पर्याप्त पेयजल।",
+                scheme6Title: "डिजिटल साक्षरता कार्यक्रम",
+                scheme6Desc: "ग्रामीणों को बुनियादी कंप्यूटर कौशल और डिजिटल सेवाओं में प्रशिक्षण देना। डिजिटल ज्ञान और ऑनलाइन सरकारी सेवाओं के साथ समुदाय को सशक्त बनाना।",
+                statusActive: "सक्रिय",
+                statusCompleted: "पूर्ण",
+                newsTitle: "समाचार और घोषणाएं",
+                tickerLabel: "नवीनतम",
+                tickerText: "१० नवंबर को ग्राम पंचायत कार्यालय में टीकाकरण अभियान • गाँव विकास योजना के लिए १५ नवंबर को सार्वजनिक बैठक • २० नवंबर से नई बस सेवा शुरू",
+                news1Title: "जलापूर्ति परियोजना का उद्घाटन",
+                news1Desc: "माननीय जिला कलेक्टर ने नई जलापूर्ति परियोजना का उद्घाटन किया जो गाँव के सभी घरों को २४x७ स्वच्छ पेयजल प्रदान करेगी।",
+                news2Title: "सड़क निर्माण पूर्ण",
+                news2Desc: "हमारे गाँव को मुख्य राजमार्ग से जोड़ने वाली ५ किमी की कंक्रीट सड़क सफलतापूर्वक पूरी हो गई है, जिससे परिवहन और कनेक्टिविटी में सुधार हुआ है।",
+                news3Title: "नि:शुल्क स्वास्थ्य जांच शिविर",
+                news3Desc: "एक चिकित्सा टीम ने ५०० से अधिक ग्रामीणों के लिए नि:शुल्क स्वास्थ्य जांच की, दवाएं और स्वास्थ्य जागरूकता मार्गदर्शन प्रदान किया।",
+                galleryTitle: "फोटो गैलरी",
+                contactTitle: "संपर्क जानकारी",
+                addressTitle: "पता",
+                addressText: "वशी ग्राम पंचायत कार्यालय<br>गाँव: वशी, तालुका: पिंपरी<br>जिला: पुणे, महाराष्ट्र - ४११०५७",
+                phoneTitle: "फोन",
+                emailTitle: "ईमेल",
+                footerQuickLinks: "त्वरित लिंक",
+                footerImportantLinks: "महत्वपूर्ण लिंक",
+                footerIndiaGov: "भारत सरकार",
+                footerStateGov: "महाराष्ट्र सरकार",
+                footerRTI: "आरटीआई जानकारी",
+                footerCitizen: "नागरिक चार्टर",
+                footerContact: "हमसे संपर्क करें",
+                footerOfficeHours: "कार्यालय समय: सुबह ९ से शाम ५",
+                footerCopyright: "© २०२५ वशी ग्राम पंचायत। सर्वाधिकार सुरक्षित। | लोगों के लिए डिज़ाइन किया गया",
+                footerDisclaimer: "यह वशी ग्राम पंचायत की आधिकारिक वेबसाइट है, पंचायत कार्यालय द्वारा रखरखाव किया जाता है"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function changeLanguage() {
+            const select = document.getElementById('languageSelect');
+            currentLang = select.value;
+            updateContent();
+        }
+
+        function updateContent() {
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[currentLang][key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = translations[currentLang][key];
+                    } else {
+                        el.innerHTML = translations[currentLang][key];
+                    }
+                }
+            });
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const query = searchInput.value.toLowerCase();
+            
+            if (query.trim() === '') {
+                alert(currentLang === 'en' ? 'Please enter a search term' : 
+                      currentLang === 'mr' ? 'कृपया शोध शब्द प्रविष्ट करा' : 
+                      'कृपया खोज शब्द दर्ज करें');
+                return;
+            }
+
+            alert(currentLang === 'en' ? `Searching for: ${query}` : 
+                  currentLang === 'mr' ? `यासाठी शोधत आहे: ${query}` : 
+                  `खोज रहे हैं: ${query}`);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    const menu = document.getElementById('navMenu');
+                    menu.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateContent();
+            
+            // Add event listener for language change
+            document.getElementById('languageSelect').addEventListener('change', changeLanguage);
+        });
+    </script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="language-selector">
+                <span data-key="selectLang">Select Language:</span>
+                <select id="languageSelect" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="mr">मराठी</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+            <div data-key="lastUpdated">Last Updated: 07 Nov 2025</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-main">
+            <div class="logo-section">
+                <div class="logo">वग</div>
+                <div class="site-title">
+                    <h1 data-key="siteName">Vashi Grampanchayat</h1>
+                    <p data-key="siteTagline">Serving Our Village Community</p>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" data-key="navHome">Home</a></li>
+                <li><a href="#about" data-key="navAbout">About Us</a></li>
+                <li><a href="#schemes" data-key="navSchemes">Schemes</a></li>
+                <li><a href="#news" data-key="navNews">News & Updates</a></li>
+                <li><a href="#gallery" data-key="navGallery">Gallery</a></li>
+                <li><a href="#contact" data-key="navContact">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2 data-key="heroTitle">Welcome to Vashi Grampanchayat</h2>
+            <p data-key="heroSubtitle">Building a Better Tomorrow for Our Village</p>
+            <div class="search-bar">
+                <input type="text" id="searchInput" data-key="searchPlaceholder" placeholder="Search for schemes, information...">
+                <button onclick="performSearch()" data-key="searchButton">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">
+            <h2 data-key="aboutTitle">About Vashi Grampanchayat</h2>
+        </div>
+        <div class="about-content">
+            <p data-key="aboutText">Vashi Grampanchayat is committed to the development and welfare of our village community. We work tirelessly to implement government schemes, improve infrastructure, and enhance the quality of life for all residents. Our mission is to create a model village through sustainable development, transparency, and community participation.</p>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <h3>5,234</h3>
+                    <p data-key="statPopulation">Population</p>
+                </div>
+                <div class="stat-box">
+                    <h3>12</h3>
+                    <p data-key="statSchemes">Active Schemes</p>
+                </div>
+                <div class="stat-box">
+                    <h3>98%</h3>
+                    <p data-key="statElectrification">Electrification</p>
+                </div>
+                <div class="stat-box">
+                    <h3>850</h3>
+                    <p data-key="statHouseholds">Households</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schemes Section -->
+    <section id="schemes">
+        <div class="section-title">
+            <h2 data-key="schemesTitle">Government Schemes</h2>
+        </div>
+        <div class="schemes-grid">
+            <div class="scheme-card">
+                <div class="scheme-image" style="background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400');"></div>
+                <div class="scheme-content">
+                    <h3 data-key="scheme1Title">Swachh Bharat Mission</h3>
+                    <p data-key="scheme1Desc">Construction of individual household toilets and maintenance of cleanliness in the village. 100% Open Defecation Free status achieved.</p>
+                    <span class="scheme-status status-completed" data-key="statusCompleted">Completed</span>
+                </div>
+            </div>
+            <div class="scheme-card">
+                <div class="scheme-image" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400');"></div>
+                <div class="scheme-content">
+                    <h3 data-key="scheme2Title">PM Awas Yojana</h3>
+                    <p data-key="scheme2Desc">Providing affordable housing to economically weaker sections. Currently 45 houses under construction with modern amenities.</p>
+                    <span class="scheme-status status-active" data-key="statusActive">Active</span>
+                </div>
+            </div>
+            <div class="scheme-card">
+                <div class="scheme-image" style="background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400');"></div>
+                <div class="scheme-content">
+                    <h3 data-key="scheme3Title">MGNREGA</h3>
+                    <p data-key="scheme3Desc">Rural employment guarantee scheme providing 100 days of wage employment. Creating durable assets and improving rural infrastructure.</p>
+                    <span class="scheme-status status-active" data-key="statusActive">Active</span>
+                </div>
+            </div>
+            <div class="scheme-card">
+                <div class="scheme-image" style="background-image: url('https://images.unsplash.com/photo-1416339442236-8ceb164046f8?w=400');"></div>
+                <div class="scheme-content">
+                    <h3 data-key="scheme4Title">Solar Street Lights</h3>
+                    <p data-key="scheme4Desc">Installation of solar-powered LED street lights across the village. Eco-friendly initiative for better night-time safety and visibility.</p>
+                    <span class="scheme-status status-active" data-key="statusActive">Active</span>
+                </div>
+            </div>
+            <div class="scheme-card">
+                <div class="scheme-image" style="background-image: url('https://images.unsplash.com/photo-1594398901394-4e34939a4fd0?w=400');"></div>
+                <div class="scheme-content">
+                    <h3 data-key="scheme5Title">Jal Jeevan Mission</h3>
+                    <p data-key="scheme5Desc">Providing tap water connection to every household. Safe and adequate drinking water through household tap connections by 2024.</p>
+                    <span class="scheme-status status-active" data-key="statusActive">Active</span>
+                </div>
+            </div>
+            <div class="scheme-card">
+                <div class="scheme-image" style="background-image: url('https://images.unsplash.com/photo-1497375490371-32c69e69e034?w=400');"></div>
+                <div class="scheme-content">
+                    <h3 data-key="scheme6Title">Digital Literacy Program</h3>
+                    <p data-key="scheme6Desc">Training villagers in basic computer skills and digital services. Empowering community with digital knowledge and online government services.</p>
+                    <span class="scheme-status status-completed" data-key="statusCompleted">Completed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news">
+        <div class="section-title">
+            <h2 data-key="newsTitle">News & Announcements</h2>
+        </div>
+        <div class="news-ticker">
+            <div class="ticker-content">
+                <span class="ticker-label" data-key="tickerLabel">LATEST</span>
+                <div class="ticker-text" data-key="tickerText">
+                    Vaccination Drive on 10th Nov at Grampanchayat Office • Public Meeting on 15th Nov for Village Development Plan • New Bus Service Starting from 20th Nov
+                </div>
+            </div>
+        </div>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-date">05 Nov 2025</div>
+                <h3 data-key="news1Title">Water Supply Project Inauguration</h3>
+                <p data-key="news1Desc">The Honorable District Collector inaugurated the new water supply project that will provide 24x7 clean drinking water to all households in the village.</p>
+            </div>
+            <div class="news-card">
+                <div class="news-date">02 Nov 2025</div>
+                <h3 data-key="news2Title">Road Construction Completed</h3>
+                <p data-key="news2Desc">The 5 km concrete road connecting our village to the main highway has been successfully completed, improving transportation and connectivity.</p>
+            </div>
+            <div class="news-card">
+                <div class="news-date">28 Oct 2025</div>
+                <h3 data-key="news3Title">Free Health Check-up Camp</h3>
+                <p data-key="news3Desc">A medical team conducted free health check-ups for over 500 villagers, providing medicines and health awareness guidance to the community.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="section-title">
+            <h2 data-key="galleryTitle">Photo Gallery</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400" alt="Village Development">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?w=400" alt="Community Meeting">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509099652299-30938b0aeb63?w=400" alt="Plantation Drive">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400" alt="School Activities">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?w=400" alt="Healthcare Camp">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?w=400" alt="Cultural Program">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title">
+            <h2 data-key="contactTitle">Contact Information</h2>
+        </div>
+        <div class="contact-info">
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3 data-key="addressTitle">Address</h3>
+                <p data-key="addressText">Vashi Grampanchayat Office<br>Village: Vashi, Taluka: Pimpri<br>District: Pune, Maharashtra - 411057</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3 data-key="phoneTitle">Phone</h3>
+                <p>+91-20-2765-4321<br>+91-20-2765-4322<br>(Mon-Sat: 9:00 AM - 5:00 PM)</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <h3 data-key="emailTitle">Email</h3>
+                <p>info@vashigp.gov.in<br>sarpanch@vashigp.gov.in<br>clerk@vashigp.gov.in</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-key="footerQuickLinks">Quick Links</h3>
+                <ul>
+                    <li><a href="#home" data-key="navHome">Home</a></li>
+                    <li><a href="#about" data-key="navAbout">About Us</a></li>
+                    <li><a href="#schemes" data-key="navSchemes">Schemes</a></li>
+                    <li><a href="#news" data-key="navNews">News & Updates</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-key="footerImportantLinks">Important Links</h3>
+                <ul>
+                    <li><a href="https://www.india.gov.in/" target="_blank" data-key="footerIndiaGov">Government of India</a></li>
+                    <li><a href="https://www.maharashtra.gov.in/" target="_blank" data-key="footerStateGov">Maharashtra Government</a></li>
+                    <li><a href="#" data-key="footerRTI">RTI Information</a></li>
+                    <li><a href="#" data-key="footerCitizen">Citizen Charter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-key="footerContact">Contact Us</h3>
+                <ul>
+                    <li data-key="footerOfficeHours">Office Hours: 9 AM - 5 PM</li>
+                    <li>+91-20-2765-4321</li>
+                    <li>info@vashigp.gov.in</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-key="footerCopyright">&copy; 2025 Vashi Grampanchayat. All Rights Reserved. | Designed for the People</p>
+            <p data-key="footerDisclaimer">This is an official website of Vashi Grampanchayat, maintained by the Panchayat Office</p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                selectLang: "Select Language:",
+                lastUpdated: "Last Updated: 07 Nov 2025",
+                siteName: "Vashi Grampanchayat",
+                siteTagline: "Serving Our Village Community",
+                navHome: "Home",
+                navAbout: "About Us",
+                navSchemes: "Schemes",
+                navNews: "News & Updates",
+                navGallery: "Gallery",
+                navContact: "Contact Us",
+                heroTitle: "Welcome to Vashi Grampanchayat",
+                heroSubtitle: "Building a Better Tomorrow for Our Village",
+                searchPlaceholder: "Search for schemes, information...",
+                searchButton: "Search",
+                aboutTitle: "About Vashi Grampanchayat",
+                aboutText: "Vashi Grampanchayat is committed to the development and welfare of our village community. We work tirelessly to implement government schemes, improve infrastructure, and enhance the quality of life for all residents. Our mission is to create a model village through sustainable development, transparency, and community participation.",
+                statPopulation: "Population",
+                statSchemes: "Active Schemes",
+                statElectrification: "Electrification",
+                statHouseholds: "Households",
+                schemesTitle: "Government Schemes",
+                scheme1Title: "Swachh Bharat Mission",
+                scheme1Desc: "Construction of individual household toilets and maintenance of cleanliness in the village. 100% Open Defecation Free status achieved.",
+                scheme2Title: "PM Awas Yojana",
+                scheme2Desc: "Providing affordable housing to economically weaker sections. Currently 45 houses under construction with modern amenities.",
+                scheme3Title: "MGNREGA",
+                scheme3Desc: "Rural employment guarantee scheme providing 100 days of wage employment. Creating durable assets and improving rural infrastructure.",
+                scheme4Title: "Solar Street Lights",
+                scheme4Desc: "Installation of solar-powered LED street lights across the village. Eco-friendly initiative for better night-time safety and visibility.",
+                scheme5Title: "Jal Jeevan Mission",
+                scheme5Desc: "Providing tap water connection to every household. Safe and adequate drinking water through household tap connections by 2024.",
+                scheme6Title: "Digital Literacy Program",
+                scheme6Desc: "Training villagers in basic computer skills and digital services. Empowering community with digital knowledge and online government services.",
+                statusActive: "Active",
+                statusCompleted: "Completed",
+                newsTitle: "News & Announcements",
+                tickerLabel: "LATEST",
+                tickerText: "Vaccination Drive on 10th Nov at Grampanchayat Office • Public Meeting on 15th Nov for Village Development Plan • New Bus Service Starting from 20th Nov",
+                news1Title: "Water Supply Project Inauguration",
+                news1Desc: "The Honorable District Collector inaugurated the new water supply project that will provide 24x7 clean drinking water to all households in the village.",
+                news2Title: "Road Construction Completed",
+                news2Desc: "The 5 km concrete road connecting our village to the main highway has been successfully completed, improving transportation and connectivity.",
+                news3Title: "Free Health Check-up Camp",
+                news3Desc: "A medical team conducted free health check-ups for over 500 villagers, providing medicines and health awareness guidance to the community.",
+                galleryTitle: "Photo Gallery",
+                contactTitle: "Contact Information",
+                addressTitle: "Address",
+                addressText: "Vashi Grampanchayat Office<br>Village: Vashi, Taluka: Pimpri<br>District: Pune, Maharashtra - 411057",
+                phoneTitle: "Phone",
+                emailTitle: "Email",
+                footerQuickLinks: "Quick Links",
+                footerImportantLinks: "Important Links",
+                footerIndiaGov: "Government of India",
+                footerStateGov: "Maharashtra Government",
+                footerRTI: "RTI Information",
+                footerCitizen: "Citizen Charter",
+                footerContact: "Contact Us",
+                footerOfficeHours: "Office Hours: 9 AM - 5 PM",
+                footerCopyright: "© 2025 Vashi Grampanchayat. All Rights Reserved. | Designed for the People",
+                footerDisclaimer: "This is an official website of Vashi Grampanchayat, maintained by the Panchayat Office"
+            },
+            mr: {
+                selectLang: "भाषा निवडा:",
+                lastUpdated: "शेवटचे अपडेट: ०७ नोव्हेंबर २०२५",
+                siteName: "वशी ग्रामपंचायत",
+                siteTagline: "आमच्या गावाच्या समुदायाची सेवा",
+                navHome: "मुख्यपृष्ठ",
+                navAbout: "आमच्याबद्दल",
+                navSchemes: "योजना",
+                navNews: "बातम्या आणि अपडेट",
+                navGallery: "गॅलरी",
+                navContact: "संपर्क",
+                heroTitle: "वशी ग्रामपंचायत मध्ये आपले स्वागत",
+                heroSubtitle: "आमच्या गावासाठी एक चांगला उद्या तयार करत आहोत",
+                searchPlaceholder: "योजना, माहिती शोधा...",
+                searchButton: "शोधा",
+                aboutTitle: "वशी ग्रामपंचायत बद्दल",
+                aboutText: "वशी ग्रामपंचायत आमच्या गावातील समुदायाच्या विकासासाठी आणि कल्याणासाठी वचनबद्ध आहे. आम्ही सरकारी योजना राबविण्यासाठी, पायाभूत सुविधांमध्ये सुधारणा करण्यासाठी आणि सर्व रहिवाशांच्या जीवनाच्या गुणवत्तेत वाढ करण्यासाठी अथक प्रयत्न करतो. शाश्वत विकास, पारदर्शकता आणि सामुदायिक सहभागाद्वारे एक आदर्श गाव तयार करणे हे आमचे ध्येय आहे.",
+                statPopulation: "लोकसंख्या",
+                statSchemes: "सक्रिय योजना",
+                statElectrification: "विद्युतीकरण",
+                statHouseholds: "घरे",
+                schemesTitle: "सरकारी योजना",
+                scheme1Title: "स्वच्छ भारत मिशन",
+                scheme1Desc: "वैयक्तिक घरगुती शौचालये बांधणे आणि गावात स्वच्छता राखणे. १००% मुक्त शौच स्थिती प्राप्त झाली.",
+                scheme2Title: "पीएम आवास योजना",
+                scheme2Desc: "आर्थिकदृष्ट्या कमकुवत घटकांना परवडणारे घरकुल प्रदान करणे. सध्या आधुनिक सुविधांसह ४५ घरे बांधकामाधीन आहेत.",
+                scheme3Title: "मनरेगा",
+                scheme3Desc: "ग्रामीण रोजगार हमी योजना १०० दिवसांचा वेतन रोजगार प्रदान करते. टिकाऊ मालमत्ता तयार करणे आणि ग्रामीण पायाभूत सुविधा सुधारणे.",
+                scheme4Title: "सौर रस्ता दिवे",
+                scheme4Desc: "गावभर सौर ऊर्जेवर चालणारे एलईडी रस्ता दिवे बसवणे. रात्रीच्या वेळी सुरक्षितता आणि दृश्यमानतेसाठी पर्यावरणपूरक उपक्रम.",
+                scheme5Title: "जल जीवन मिशन",
+                scheme5Desc: "प्रत्येक घराला नळ पाणी कनेक्शन प्रदान करणे. २०२४ पर्यंत घरगुती नळ कनेक्शनद्वारे सुरक्षित आणि पुरेसे पिण्याचे पाणी.",
+                scheme6Title: "डिजिटल साक्षरता कार्यक्रम",
+                scheme6Desc: "ग्रामस्थांना मूलभूत संगणक कौशल्ये आणि डिजिटल सेवांचे प्रशिक्षण देणे. डिजिटल ज्ञान आणि ऑनलाइन सरकारी सेवांसह समुदायाला सक्षम करणे.",
+                statusActive: "सक्रिय",
+                statusCompleted: "पूर्ण झाले",
+                newsTitle: "बातम्या आणि घोषणा",
+                tickerLabel: "ताजे",
+                tickerText: "१० नोव्हेंबर रोजी ग्रामपंचायत कार्यालयात लसीकरण मोहीम • गाव विकास योजनेसाठी १५ नोव्हेंबर रोजी सार्वजनिक सभा • २० नोव्हेंबर पासून नवीन बस सेवा सुरू",
+                news1Title: "पाणीपुरवठा प्रकल्प उद्घाटन",
+                news1Desc: "माननीय जिल्हाधिकारी यांनी नवीन पाणीपुरवठा प्रकल्पाचे उद्घाटन केले जे गावातील सर्व घरांना २४x७ स्वच्छ पिण्याचे पाणी पुरवेल.",
+                news2Title: "रस्ता बांधकाम पूर्ण",
+                news2Desc: "आमच्या गावाला मुख्य महामार्गाशी जोडणारा ५ किमी काँक्रीट रस्ता यशस्वीरित्या पूर्ण झाला आहे, ज्यामुळे वाहतूक आणि जोडणी सुधारली आहे.",
+                news3Title: "मोफत आरोग्य तपासणी शिबीर",
+                news3Desc: "एका वैद्यकीय पथकाने ५०० पेक्षा जास्त ग्रामस्थांसाठी मोफत आरोग्य तपासणी केली, औषधे आणि आरोग्य जागरूकता मार्गदर्शन प्रदान केले.",
+                galleryTitle: "फोटो गॅलरी",
+                contactTitle: "संपर्क माहिती",
+                addressTitle: "पत्ता",
+                addressText: "वशी ग्रामपंचायत कार्यालय<br>गाव: वशी, तालुका: पिंपरी<br>जिल्हा: पुणे, महाराष्ट्र - ४११०५७",
+                phoneTitle: "फोन",
+                emailTitle: "ईमेल",
+                footerQuickLinks: "द्रुत दुवे",
+                footerImportantLinks: "महत्त्वाचे दुवे",
+                footerIndiaGov: "भारत सरकार",
+                footerStateGov: "महाराष्ट्र सरकार",
+                footerRTI: "आरटीआय माहिती",
+                footerCitizen: "नागरिक सनद",
+                footerContact: "आमच्याशी संपर्क साधा",
+                footerOfficeHours: "कार्यालय वेळ: सकाळी ९ ते संध्याकाळी ५",
+                footerCopyright: "© २०२५ वशी ग्रामपंचायत. सर्व हक्क राखीव. | लोकांसाठी डिझाइन केलेले",
+                footerDisclaimer: "ही वशी ग्रामपंचायतची अधिकृत वेबसाइट आहे, पंचायत कार्यालयाद्वारे सांभाळली जाते"
+            },
+            hi: {
+                selectLang: "भाषा चुनें:",
+                lastUpdated: "अंतिम अपडेट: ०७ नवंबर २०२५",
+                siteName: "वशी ग्राम पंचायत",
+                siteTagline: "हमारे गाँव समुदाय की सेवा",
+                navHome: "मुख्य पृष्ठ",
+                navAbout: "हमारे बारे में",
+                navSchemes: "योजनाएं",
+                navNews: "समाचार और अपडेट",
+                navGallery: "गैलरी",
+                navContact: "संपर्क करें",
+                heroTitle: "वशी ग्राम पंचायत में आपका स्वागत है",
+                heroSubtitle: "हमारे गाँव के लिए एक बेहतर कल का निर्माण",
+                searchPlaceholder: "योजनाएं, जानकारी खोजें...",
+                searchButton: "खोजें",
+                aboutTitle: "वशी ग्राम पंचायत के बारे में",
+                aboutText: "वशी ग्राम पंचायत हमारे गाँव समुदाय के विकास और कल्याण के लिए प्रतिबद्ध है। हम सरकारी योजनाओं को लागू करने, बुनियादी ढांचे में सुधार करने और सभी निवासियों के जीवन की गुणवत्ता बढ़ाने के लिए अथक प्रयास करते हैं। हमारा मिशन सतत विकास, पारदर्शिता और सामुदायिक भागीदारी के माध्यम से एक आदर्श गाँव बनाना है।",
+                statPopulation: "जनसंख्या",
+                statSchemes: "सक्रिय योजनाएं",
+                statElectrification: "विद्युतीकरण",
+                statHouseholds: "घर",
+                schemesTitle: "सरकारी योजनाएं",
+                scheme1Title: "स्वच्छ भारत मिशन",
+                scheme1Desc: "व्यक्तिगत घरेलू शौचालयों का निर्माण और गाँव में स्वच्छता का रखरखाव। १००% खुले में शौच मुक्त स्थिति प्राप्त की गई।",
+                scheme2Title: "पीएम आवास योजना",
+                scheme2Desc: "आर्थिक रूप से कमजोर वर्गों को किफायती आवास प्रदान करना। वर्तमान में आधुनिक सुविधाओं के साथ ४५ घर निर्माणाधीन हैं।",
+                scheme3Title: "मनरेगा",
+                scheme3Desc: "ग्रामीण रोजगार गारंटी योजना १०० दिनों का वेतन रोजगार प्रदान करती है। टिकाऊ संपत्ति बनाना और ग्रामीण बुनियादी ढांचे में सुधार करना।",
+                scheme4Title: "सौर स्ट्रीट लाइट",
+                scheme4Desc: "पूरे गाँव में सौर ऊर्जा संचालित एलईडी स्ट्रीट लाइट की स्थापना। रात के समय बेहतर सुरक्षा और दृश्यता के लिए पर्यावरण के अनुकूल पहल।",
+                scheme5Title: "जल जीवन मिशन",
+                scheme5Desc: "हर घर को नल का पानी कनेक्शन प्रदान करना। २०२४ तक घरेलू नल कनेक्शन के माध्यम से सुरक्षित और पर्याप्त पेयजल।",
+                scheme6Title: "डिजिटल साक्षरता कार्यक्रम",
+                scheme6Desc: "ग्रामीणों को बुनियादी कंप्यूटर कौशल और डिजिटल सेवाओं में प्रशिक्षण देना। डिजिटल ज्ञान और ऑनलाइन सरकारी सेवाओं के साथ समुदाय को सशक्त बनाना।",
+                statusActive: "सक्रिय",
+                statusCompleted: "पूर्ण",
+                newsTitle: "समाचार और घोषणाएं",
+                tickerLabel: "नवीनतम",
+                tickerText: "१० नवंबर को ग्राम पंचायत कार्यालय में टीकाकरण अभियान • गाँव विकास योजना के लिए १५ नवंबर को सार्वजनिक बैठक • २० नवंबर से नई बस सेवा शुरू",
+                news1Title: "जलापूर्ति परियोजना का उद्घाटन",
+                news1Desc: "माननीय जिला कलेक्टर ने नई जलापूर्ति परियोजना का उद्घाटन किया जो गाँव के सभी घरों को २४x७ स्वच्छ पेयजल प्रदान करेगी।",
+                news2Title: "सड़क निर्माण पूर्ण",
+                news2Desc: "हमारे गाँव को मुख्य राजमार्ग से जोड़ने वाली ५ किमी की कंक्रीट सड़क सफलतापूर्वक पूरी हो गई है, जिससे परिवहन और कनेक्टिविटी में सुधार हुआ है।",
+                news3Title: "नि:शुल्क स्वास्थ्य जांच शिविर",
+                news3Desc: "एक चिकित्सा टीम ने ५०० से अधिक ग्रामीणों के लिए नि:शुल्क स्वास्थ्य जांच की, दवाएं और स्वास्थ्य जागरूकता मार्गदर्शन प्रदान किया।",
+                galleryTitle: "फोटो गैलरी",
+                contactTitle: "संपर्क जानकारी",
+                addressTitle: "पता",
+                addressText: "वशी ग्राम पंचायत कार्यालय<br>गाँव: वशी, तालुका: पिंपरी<br>जिला: पुणे, महाराष्ट्र - ४११०५७",
+                phoneTitle: "फोन",
+                emailTitle: "ईमेल",
+                footerQuickLinks: "त्वरित लिंक",
+                footerImportantLinks: "महत्वपूर्ण लिंक",
+                footerIndiaGov: "भारत सरकार",
+                footerStateGov: "महाराष्ट्र सरकार",
+                footerRTI: "आरटीआई जानकारी",
+                footerCitizen: "नागरिक चार्टर",
+                footerContact: "हमसे संपर्क करें",
+                footerOfficeHours: "कार्यालय समय: सुबह ९ से शाम ५",
+                footerCopyright: "© २०२५ वशी ग्राम पंचायत। सर्वाधिकार सुरक्षित। | लोगों के लिए डिज़ाइन किया गया",
+                footerDisclaimer: "यह वशी ग्राम पंचायत की आधिकारिक वेबसाइट है, पंचायत कार्यालय द्वारा रखरखाव किया जाता है"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function changeLanguage() {
+            const select = document.getElementById('languageSelect');
+            currentLang = select.value;
+            updateContent();
+        }
+
+        function updateContent() {
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[currentLang][key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = translations[currentLang][key];
+                    } else {
+                        el.innerHTML = translations[currentLang][key];
+                    }
+                }
+            });
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const query = searchInput.value.toLowerCase();
+            
+            if (query.trim() === '') {
+                alert(currentLang === 'en' ? 'Please enter a search term' : 
+                      currentLang === 'mr' ? 'कृपया शोध शब्द प्रविष्ट करा' : 
+                      'कृपया खोज शब्द दर्ज करें');
+                return;
+            }
+
+            alert(currentLang === 'en' ? `Searching for: ${query}` : 
+                  currentLang === 'mr' ? `यासाठी शोधत आहे: ${query}` : 
+                  `खोज रहे हैं: ${query}`);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    const menu = document.getElementById('navMenu');
+                    menu.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateContent();
+            
+            // Add event listener for language change
+            document.getElementById('languageSelect').addEventListener('change', changeLanguage);
+        });
